@@ -1,0 +1,21 @@
+##gff-version 3
+chr1	GenomeXtractTest	gene	1	180	.	+	.	ID=GENE001;Name=AlphaSynthase;gene_biotype=protein_coding
+chr1	GenomeXtractTest	mRNA	1	180	.	+	.	ID=TX001.1;Parent=GENE001;Name=AlphaSynthase-1
+chr1	GenomeXtractTest	exon	1	30	.	+	.	ID=EX001.1;Parent=TX001.1
+chr1	GenomeXtractTest	exon	61	90	.	+	.	ID=EX001.2;Parent=TX001.1
+chr1	GenomeXtractTest	CDS	1	30	.	+	0	ID=CDS001.1;Parent=TX001.1
+chr1	GenomeXtractTest	CDS	61	90	.	+	0	ID=CDS001.2;Parent=TX001.1
+chr1	GenomeXtractTest	mRNA	1	180	.	+	.	ID=TX001.2;Parent=GENE001;Name=AlphaSynthase-2
+chr1	GenomeXtractTest	exon	1	21	.	+	.	ID=EX001.2a;Parent=TX001.2
+chr1	GenomeXtractTest	CDS	1	21	.	+	0	ID=CDS001.2a;Parent=TX001.2
+Chr02	GenomeXtractTest	gene	10	150	.	-	.	ID=GENE002;Name=BetaKinase;gene_biotype=protein_coding
+Chr02	GenomeXtractTest	mRNA	10	150	.	-	.	ID=TX002.1;Parent=GENE002;Name=BetaKinase-1
+Chr02	GenomeXtractTest	exon	10	39	.	-	.	ID=EX002.1;Parent=TX002.1
+Chr02	GenomeXtractTest	exon	100	129	.	-	.	ID=EX002.2;Parent=TX002.1
+Chr02	GenomeXtractTest	CDS	10	39	.	-	0	ID=CDS002.1;Parent=TX002.1
+Chr02	GenomeXtractTest	CDS	100	129	.	-	0	ID=CDS002.2;Parent=TX002.1
+scaffold_10	GenomeXtractTest	gene	1	40	.	+	.	ID=GENE003;Name=IncompleteOrf
+scaffold_10	GenomeXtractTest	mRNA	1	40	.	+	.	ID=TX003.1;Parent=GENE003
+scaffold_10	GenomeXtractTest	exon	1	20	.	+	.	ID=EX003.1;Parent=TX003.1
+scaffold_10	GenomeXtractTest	CDS	1	20	.	+	0	ID=CDS003.1;Parent=TX003.1
+

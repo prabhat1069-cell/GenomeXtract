@@ -1,0 +1,44 @@
+productName: GenomeXtract Desktop
+appId: org.genomextract.desktop
+copyright: Copyright © 2026 GenomeXtract Bioinformatics Team
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - shared/**/*
+  - package.json
+  - "!tests/**"
+  - "!docs/**"
+asarUnpack:
+  - node_modules/sql.js/dist/**
+extraResources:
+  - from: R
+    to: R
+    filter:
+      - "**/*"
+  - from: electron/db/schema.sql
+    to: schema.sql
+  - from: build/icon.ico
+    to: build/icon.ico
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: build/icon.ico
+  requestedExecutionLevel: asInvoker
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  allowElevation: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: GenomeXtract Desktop
+  uninstallDisplayName: GenomeXtract Desktop
+  runAfterFinish: true

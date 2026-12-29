@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build & Release Outputs (generated via npm run build / npm run package:win)
+dist/
+dist-electron/
+release/
+worktrees/
+
+# Environment & Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Databases & Logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+npm-debug.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db

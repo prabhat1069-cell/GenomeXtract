@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f1f5f9;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+
+  /* Dark mode scrollbars */
+  .dark ::-webkit-scrollbar-track {
+    background: #1e293b;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: #475569;
+  }
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-forest-700 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-forest-800 focus:outline-none focus:ring-2 focus:ring-forest-500 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-forest-500 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700;
+  }
+  .btn-subtle-green {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-forest-200 bg-forest-50 px-3 py-1.5 text-sm font-medium text-forest-800 transition-colors hover:bg-forest-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-forest-800 dark:bg-forest-950 dark:text-forest-300 dark:hover:bg-forest-900;
+  }
+  .card {
+    @apply rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800;
+  }
+  .input-field {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-forest-600 focus:outline-none focus:ring-1 focus:ring-forest-600 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-forest-400 dark:focus:ring-forest-400;
+  }
+
+  /* High-contrast dark mode defaults for pages/components without explicit dark: overrides */
+  .dark .bg-white,
+  .dark .bg-white\/80 {
+    background-color: #1e293b;
+  }
+  .dark .bg-slate-50,
+  .dark .bg-slate-50\/70 {
+    background-color: #0f172a;
+  }
+  .dark .bg-slate-100 {
+    background-color: #334155;
+  }
+  .dark .bg-forest-50,
+  .dark .bg-forest-50\/60,
+  .dark .bg-forest-50\/70 {
+    background-color: rgba(19, 54, 40, 0.55);
+  }
+  .dark .bg-forest-100 {
+    background-color: rgba(27, 82, 58, 0.65);
+  }
+  .dark .bg-amber-50 {
+    background-color: rgba(120, 53, 15, 0.35);
+  }
+  .dark .bg-rose-50,
+  .dark .bg-rose-50\/80 {
+    background-color: rgba(136, 19, 55, 0.35);
+  }
+  .dark .bg-emerald-50 {
+    background-color: rgba(6, 78, 59, 0.35);
+  }
+  .dark .text-slate-900 {
+    color: #f8fafc;
+  }
+  .dark .text-slate-800 {
+    color: #f1f5f9;
+  }
+  .dark .text-slate-700 {
+    color: #e2e8f0;
+  }
+  .dark .text-slate-600 {
+    color: #cbd5e1;
+  }
+  .dark .text-slate-500 {
+    color: #94a3b8;
+  }
+  .dark .text-forest-900,
+  .dark .text-forest-800,
+  .dark .text-forest-700 {
+    color: #86bfa1;
+  }
+  .dark .text-amber-900,
+  .dark .text-amber-800,
+  .dark .text-amber-700 {
+    color: #fde68a;
+  }
+  .dark .text-rose-900,
+  .dark .text-rose-800,
+  .dark .text-rose-700 {
+    color: #fecdd3;
+  }
+  .dark .text-emerald-900,
+  .dark .text-emerald-800,
+  .dark .text-emerald-700 {
+    color: #a7f3d0;
+  }
+  .dark .border-slate-100,
+  .dark .border-slate-200,
+  .dark .border-slate-300 {
+    border-color: #334155;
+  }
+  .dark .border-forest-200 {
+    border-color: #1b523a;
+  }
+  .dark .border-amber-200 {
+    border-color: #92400e;
+  }
+  .dark .border-rose-200 {
+    border-color: #9f1239;
+  }
+  .dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+  .dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+    border-color: #334155;
+  }
+  .dark .hover\:bg-slate-50:hover,
+  .dark .hover\:bg-slate-100:hover {
+    background-color: #334155;
+  }
+  .dark .hover\:bg-forest-50:hover {
+    background-color: rgba(19, 54, 40, 0.7);
+  }
+}
+
