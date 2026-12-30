@@ -181,5 +181,32 @@ How GenomeXtract Uses It
 
 In cds_extraction.R, phase records the GFF3 phase of the first 5'→3' CDS segment (first_phase). If phase is 1 or 2, those leading bases are trimmed so translation starts in-frame; when phase=0, no leading bases are trimmed.
 
+---
+
+## 3. Logo, Packaging, GitHub Upload & Release (`2026-12-29` – `2026-12-30`)
+
+### Maize-DNA Logo & Windows App Icon
+- Added the uploaded maize-DNA emblem as the GenomeXtract sidebar logo ([Sidebar.tsx](file:///d:/RSeqPrototype/src/components/layout/Sidebar.tsx)) and Windows application/taskbar icon ([icon.ico](file:///d:/RSeqPrototype/build/icon.ico)).
+- Removed the white background, auto-cropped transparent padding, and enlarged the logo to `h-14 w-14` (`56px`) in the sidebar and `256×256` multi-size transparent PNG/ICO in [logo.png](file:///d:/RSeqPrototype/public/logo.png), [icon.png](file:///d:/RSeqPrototype/build/icon.png), and [icon.ico](file:///d:/RSeqPrototype/build/icon.ico).
+
+### GitHub Repository Setup
+- Configured [.gitignore](file:///d:/RSeqPrototype/.gitignore) to exclude `node_modules/`, `dist/`, `dist-electron/`, `release/`, `worktrees/`, `.env*`, `*.db`/`*.sqlite`, and `*.log`.
+- Committed project source files and pushed `main` to **https://github.com/prabhat1069-cell/GenomeXtract**.
+
+### Windows `.exe` Packaging & `archiver-utils` Fix
+- Fixed `Error: Cannot find module 'archiver-utils'` in the packaged Electron main process by adding `"archiver-utils": "^5.0.2"` as a direct dependency in [package.json](file:///d:/RSeqPrototype/package.json) and pushing the update (`2a26f83`) to `origin/main`.
+- Built fresh Windows x64 binaries in `d:\RSeqPrototype\release\` (using `CSC_IDENTITY_AUTO_DISCOVERY=false` and `-c.win.signAndEditExecutable=false` to avoid Windows `winCodeSign` symlink privilege errors):
+  - `GenomeXtract Desktop Setup 1.0.0.exe` (`99,652,530` bytes)
+  - `GenomeXtract Desktop 1.0.0.exe` (`99,351,708` bytes)
+- Verified `archiver-utils\index.js` inside `app.asar` and confirmed `GenomeXtract Desktop.exe` launches cleanly without main-process errors.
+
+### Distribution & New Laptop Installation Steps
+1. **Create GitHub Release:** Upload both `.exe` files from `d:\RSeqPrototype\release\` to a new release (`v1.0.0`) at `https://github.com/prabhat1069-cell/GenomeXtract/releases/new`.
+2. **Install on a New Windows 10/11 (x64) Laptop (8 GB+ RAM recommended):**
+   - Install **R for Windows (x64)** from CRAN (`https://cran.r-project.org/bin/windows/base/`).
+   - Run `GenomeXtract Desktop Setup 1.0.0.exe` (or run the portable `GenomeXtract Desktop 1.0.0.exe` directly).
+   - On first launch, open **Runtime Manager** → click **Install / Repair in Managed Library** to install the Bioconductor packages (`Biostrings`, `GenomicRanges`, `Rsamtools`, `rtracklayer`, `GenomicFeatures`, `jsonlite`, `BiocManager`).
+
+
 
 

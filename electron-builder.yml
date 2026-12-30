@@ -4,6 +4,7 @@ copyright: Copyright © 2026 GenomeXtract Bioinformatics Team
 directories:
   output: release
   buildResources: build
+afterPack: build/afterPack.cjs
 files:
   - dist/**/*
   - dist-electron/**/*
@@ -31,6 +32,7 @@ win:
       arch:
         - x64
   icon: build/icon.ico
+  signAndEditExecutable: false
   requestedExecutionLevel: asInvoker
 nsis:
   oneClick: false
@@ -41,4 +43,8 @@ nsis:
   createStartMenuShortcut: true
   shortcutName: GenomeXtract Desktop
   uninstallDisplayName: GenomeXtract Desktop
+  deleteAppDataOnUninstall: true
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  include: build/installer.nsh
   runAfterFinish: true
